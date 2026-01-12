@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buklavas - Snacks for Mind & Body</title>
+    <link rel="icon" href="https://res.cloudinary.com/dekdxx6yx/image/upload/v1768242395/ChatGPT_Image_Jan_12_2026_09_26_03_PM_gpvdjs.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Open+Sans:wght@300;400;500&family=Dancing+Script:wght@500&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #9C7C5C;
+            --dark-brown: #6B4F3F;
+            --light-brown: #E8D8C8;
+            --cream: #FDF6F0;
+            --beige: #F4E9DD;
+            --accent-green: #7A9D7E;
+            --text-dark: #4A3728;
+            --text-light: #8B7355;
+            --gold: #C8A97E;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 14px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--beige);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 0.9rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-brown);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(253, 246, 240, 0.95);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(156, 124, 92, 0.1);
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            background-color: rgba(253, 246, 240, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-brown);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-brown);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(122, 157, 126, 0.1), rgba(253, 246, 240, 0.9)), 
+                        url('https://res.cloudinary.com/dekdxx6yx/image/upload/v1768237882/ChatGPT_Image_Jan_12_2026_08_10_59_PM_tdy35d.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1.5s ease-out;
+            padding: 40px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .hero-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(253, 246, 240, 0.85);
+            border-radius: 5px;
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-brown);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary-brown);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary-brown);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--cream);
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .about-image {
+            flex: 1;
+            animation: fadeInRight 1s ease-out;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 5px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: translateY(-5px);
+        }
+
+        /* Benefits Sections */
+        .benefits-section {
+            background-color: var(--beige);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(156, 124, 92, 0.1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .benefit-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .benefit-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Health Tips Section */
+        .health-tips {
+            background-color: var(--cream);
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-number {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: var(--beige);
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            border: 1px solid rgba(156, 124, 92, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-price {
+            color: var(--primary-brown);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--whatsapp-green);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Reading Nook Section */
+        .reading-nook {
+            background: linear-gradient(rgba(253, 246, 240, 0.9), rgba(253, 246, 240, 0.9)), 
+                        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center;
+            background-size: cover;
+        }
+
+        .reading-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin: 30px 0;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .quote-author {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--cream);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 40px auto 0;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--accent-green);
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            color: white;
+        }
+
+        .newsletter h2:after {
+            background-color: var(--gold);
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-btn {
+            background-color: var(--gold);
+            color: var(--dark-brown);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--dark-brown);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section h2:after {
+            background-color: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+            border-radius: 10px;
+            background-color: rgba(107, 79, 63, 0.8);
+        }
+
+        .cta-text {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: var(--light-brown);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-brown);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--light-brown);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animation delays */
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Media Queries */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                margin-top: 30px;
+                order: -1;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(253, 246, 240, 0.98);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            nav ul li a {
+                font-size: 1rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 50px 0;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            .hero {
+                height: 80vh;
+            }
+            
+            .product-card {
+                animation: fadeInUp 0.8s ease forwards;
+            }
+            
+            .hero-content, .about-text, .cta-content {
+                padding: 25px 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card, .tip-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open logo-icon"></i>
+                Bukla<span>vas</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="color: aqua;">A Cozy Bite for the <span class="handwritten" style="color: aqua;">Mind & Body</span></h1>
+                <p class="hero-subtitle" style="color: aqua;">Welcome to Buklavas, where wholesome treats meet quiet reading corners.</p>
+                <p class="hero-description" style="color: aqua;">A cozy blend of rustic bookstore café and healthy comfort food. Take a deep breath, slow down, and nourish both your mind and body.</p>
+                <a href="#products" class="cta-button" style="color: aqua;">Explore Our Offerings</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">About Buklavas</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>Buklavas was born from a simple idea: the perfect pairing of a good book and a wholesome snack. We believe in nourishing both mind and body with carefully crafted treats and a calming atmosphere.</p>
+                    <p>Our café-bookstore hybrid offers a sanctuary from the rush of daily life. Whether you're looking for healthier snack options, a quiet reading nook, or both, Buklavas is your cozy retreat.</p>
+                    <p>We cater to everyone – from busy millennials seeking nutritious on-the-go options to young families wanting better snacks for their kids, and individuals on specific dietary journeys.</p>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cozy reading nook with books and snacks">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits of Granola Section -->
+    <section id="benefits" class="benefits-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">The Power of Wholesome Snacking</h2>
+                <p class="hero-subtitle fade-in" style="color: var(--text-light);">Discover why our snacks are good for both body and soul</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Benefits of Our Granola</h3>
+                    <p>Our homemade granola isn't just delicious—it's packed with health benefits:</p>
+                    <ul class="benefit-list">
+                        <li>Rich in fiber for digestive health</li>
+                        <li>Packed with antioxidants from nuts and seeds</li>
+                        <li>Natural energy boost without sugar crashes</li>
+                        <li>Supports heart health with healthy fats</li>
+                        <li>Gluten-free and vegan options available</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Benefits of Reading</h3>
+                    <p>Pairing our snacks with a good book creates the perfect mindful experience:</p>
+                    <ul class="benefit-list">
+                        <li>Reduces stress by up to 68%</li>
+                        <li>Improves memory and concentration</li>
+                        <li>Expands vocabulary and knowledge</li>
+                        <li>Enhances empathy and emotional intelligence</li>
+                        <li>Promotes better sleep when done before bed</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Mindful Eating Benefits</h3>
+                    <p>Our approach combines nutrition with mindfulness:</p>
+                    <ul class="benefit-list">
+                        <li>Promotes better digestion and satisfaction</li>
+                        <li>Helps recognize true hunger signals</li>
+                        <li>Reduces overeating and emotional eating</li>
+                        <li>Enhances enjoyment of food flavors</li>
+                        <li>Creates positive relationship with food</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section class="health-tips">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Healthy Living Tips</h2>
+                <p class="hero-subtitle fade-in" style="color: var(--text-light);">Simple ways to nourish mind and body every day</p>
+            </div>
+            
+            <div class="tips-container">
+                <div class="tip-card fade-in">
+                    <div class="tip-number">1</div>
+                    <h3>Start Your Day Right</h3>
+                    <p>Begin with 15 minutes of reading and a balanced breakfast. Our granola with yogurt provides sustained energy without the mid-morning crash.</p>
+                </div>
+                
+                <div class="tip-card fade-in">
+                    <div class="tip-number">2</div>
+                    <h3>Mindful Snacking</h3>
+                    <p>Instead of eating at your desk, take a 10-minute break with a healthy snack and a few pages of a book. This refreshes both body and mind.</p>
+                </div>
+                
+                <div class="tip-card fade-in">
+                    <div class="tip-number">3</div>
+                    <h3>Digital Detox Hour</h3>
+                    <p>Designate one hour each evening without screens. Enjoy our herbal tea blends and a good book instead for better sleep and relaxation.</p>
+                </div>
+                
+                <div class="tip-card fade-in">
+                    <div class="tip-number">4</div>
+                    <h3>Family Reading Time</h3>
+                    <p>Create a weekly family reading hour with healthy snacks. It builds bonds, encourages learning, and establishes healthy eating habits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Our Curated Collections</h2>
+                <p class="hero-subtitle fade-in" style="color: var(--text-light);">Nourish both body and mind with our carefully selected offerings</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Granola -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1607305387299-a3d9611cd469?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Healthy granola">
+                    </div>
+                    <div class="product-content">
+                        <h3>Artisan Granola</h3>
+                        <div class="product-price">KES 450</div>
+                        <p class="product-description">Nutrient-packed, homemade granola with oats, nuts, seeds, and a touch of honey. Perfect for busy mornings or an afternoon energy boost.</p>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20your%20Artisan%20Granola.%20Please%20send%20me%20more%20details." class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Granola
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Cookies -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80" alt="Delicious cookies">
+                    </div>
+                    <div class="product-content">
+                        <h3>Healthy Cookies</h3>
+                        <div class="product-price">KES 300 (Pack of 6)</div>
+                        <p class="product-description">Wholesome cookies made with alternative flours, natural sweeteners, and high-quality ingredients. Guilt-free indulgence for any time of day.</p>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20your%20Healthy%20Cookies.%20What%20flavors%20do%20you%20have%20available?" class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Cookies
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Cupcakes -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Beautiful cupcakes">
+                    </div>
+                    <div class="product-content">
+                        <h3>Gourmet Cupcakes</h3>
+                        <div class="product-price">KES 350 each</div>
+                        <p class="product-description">Moist, flavorful cupcakes with healthier ingredient swaps. Available in various dietary options including gluten-free, dairy-free, and reduced sugar.</p>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20your%20Gourmet%20Cupcakes.%20Do%20you%20do%20custom%20orders%20for%20special%20occasions?" class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Cupcakes
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bookmarks -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Handcrafted bookmarks">
+                    </div>
+                    <div class="product-content">
+                        <h3>Artisan Bookmarks</h3>
+                        <div class="product-price">KES 200 each</div>
+                        <p class="product-description">Handcrafted leather and fabric bookmarks, each with an inspirational quote. The perfect companion for your current read and a thoughtful gift.</p>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20your%20Artisan%20Bookmarks.%20Can%20I%20see%20the%20different%20designs%20available?" class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Bookmarks
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tea Blends -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Tea blends">
+                    </div>
+                    <div class="product-content">
+                        <h3>Reading Tea Blends</h3>
+                        <div class="product-price">KES 350 per pack</div>
+                        <p class="product-description">Organic herbal tea blends specifically crafted for reading sessions. Promotes focus, relaxation, and enhances your reading experience.</p>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20your%20Reading%20Tea%20Blends.%20What%20varieties%20do%20you%20offer?" class="whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Tea Blends
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reading Nook Section -->
+    <section class="reading-nook">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">The Perfect Reading Nook</h2>
+                <p class="hero-subtitle fade-in" style="color: var(--text-light);">Create your own sanctuary for mind nourishment</p>
+            </div>
+            
+            <div class="reading-content fade-in">
+                <p>At Buklavas, we believe the environment matters as much as the snack and the book. Here's how to create your perfect reading nook:</p>
+                
+                <div class="quote">
+                    "A room without books is like a body without a soul."
+                    <div class="quote-author">— Marcus Tullius Cicero</div>
+                </div>
+                
+                <div class="benefits-grid" style="margin-top: 40px;">
+                    <div class="benefit-card">
+                        <h3>Comfort First</h3>
+                        <p>Invest in a comfortable chair with good back support. Add soft blankets and cushions for extended reading sessions.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3>Proper Lighting</h3>
+                        <p>Natural light is ideal, but a good reading lamp with warm light is essential for evening reading without eye strain.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3>Snack Station</h3>
+                        <p>Keep healthy snacks and beverages nearby. Our granola jars and tea blends are perfect companions for your reading journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">What Our Community Says</h2>
+                <p class="hero-subtitle fade-in" style="color: var(--text-light);">Real stories from people who've found their perfect mind-body balance</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">"As a busy mom, Buklavas has been a lifesaver. The healthy snacks keep my kids energized without the sugar crashes, and our family reading hour has become our favorite ritual. The granola is absolutely delicious!"</p>
+                    <div class="testimonial-author">— Sarah M., Nairobi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Join Our Reading Circle</h2>
+                <p class="hero-subtitle fade-in" style="color: rgba(255,255,255,0.8);">Get monthly book recommendations and healthy snack tips</p>
+            </div>
+            
+            <form class="newsletter-form fade-in">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+            
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.7); font-size: 0.8rem;">
+                We respect your privacy. No spam, just thoughtful content.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2>Ready to Nourish Mind & Body?</h2>
+                <p class="cta-text">Whether you're seeking healthier snacks for your family, treats for your dietary journey, or simply a cozy corner to unwind with a good book, we're here for you. Order directly via WhatsApp for a personalized experience.</p>
+                <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I%20visited%20your%20website%20and%20would%20like%20to%20learn%20more%20about%20your%20products%20and%20place%20an%20order." class="cta-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat with Us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">Bukla<span>vas</span></a>
+                    <p style="color: var(--light-brown); margin-top: 10px; max-width: 300px;">Nourishing minds and bodies through wholesome snacks and thoughtful reading.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/254700557375" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#benefits">Benefits</a>
+                    <a href="#products">Products</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="tel:+254700557375"><i class="fas fa-phone"></i> +254 700 557 375</a>
+                    <a href="mailto:info@buklavas.com"><i class="fas fa-envelope"></i> info@buklavas.com</a>
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Buklavas. All rights reserved. | Snacks for the Mind & Body</p>
+                <p style="margin-top: 5px;">Designed with warmth and care</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if(newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('.newsletter-input').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our next reading circle newsletter.`);
+                this.reset();
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize fade-in elements as not visible
+        fadeElements.forEach(element => {
+            element.classList.remove('visible');
+        });
+        
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+        
+        // Trigger initial check
+        fadeInOnScroll();
+    </script>
+</body>
+</html>

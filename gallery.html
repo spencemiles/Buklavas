@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buklavas Gallery - Shop Our Products</title>
+    <link rel="icon" href="https://res.cloudinary.com/dekdxx6yx/image/upload/v1768242954/ChatGPT_Image_Jan_12_2026_09_35_22_PM_hn71vg.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Open+Sans:wght@300;400;500&family=Dancing+Script:wght@500&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #A67C52;
+            --dark-brown: #6B4423;
+            --light-brown: #E6D2B5;
+            --cream: #FFFBF5;
+            --beige: #F5EDE2;
+            --accent-green: #588157;
+            --text-dark: #4A2C1A;
+            --text-light: #8B6B46;
+            --gold: #E6B17E;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 14px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--beige);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 0.9rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-brown);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 251, 245, 0.95);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(166, 124, 82, 0.1);
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 251, 245, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-brown);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-brown);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+            cursor: pointer;
+        }
+
+        /* Gallery Hero */
+        .gallery-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(rgba(255, 251, 245, 0.9), rgba(255, 251, 245, 0.9)), 
+                        url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center;
+            background-size: cover;
+            text-align: center;
+        }
+
+        .gallery-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .gallery-hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Gallery Filters */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0 40px;
+            padding: 20px 0;
+            background-color: var(--cream);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: transparent;
+            border: 2px solid var(--primary-brown);
+            color: var(--primary-brown);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-brown);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(166, 124, 82, 0.2);
+        }
+
+        /* Pinterest-Style Masonry Grid */
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 25px;
+            margin: 0 auto;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(166, 124, 82, 0.1);
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .masonry-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .masonry-item:hover .masonry-image {
+            transform: scale(1.05);
+        }
+
+        .masonry-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(107, 68, 35, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            opacity: 1;
+        }
+
+        .masonry-content {
+            padding: 20px;
+            background-color: white;
+        }
+
+        .product-price {
+            color: var(--primary-brown);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background-color: var(--light-brown);
+            color: var(--text-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .order-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--whatsapp-green);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .order-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .order-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .quick-order {
+            background-color: white;
+            color: var(--whatsapp-green);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .masonry-item:hover .quick-order {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quick-order:hover {
+            background-color: transparent;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Product Quick View Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal-close:hover {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+
+        /* Gallery CTA */
+        .gallery-cta {
+            text-align: center;
+            margin: 60px 0 40px;
+            padding: 40px;
+            background-color: var(--cream);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 40px 0 15px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        .footer-links a {
+            color: var(--light-brown);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Masonry Grid */
+        @media (max-width: 1200px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+            
+            .gallery-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(255, 251, 245, 0.98);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            nav ul li a {
+                font-size: 1rem;
+            }
+            
+            .masonry-grid {
+                column-count: 1;
+                max-width: 500px;
+            }
+            
+            .gallery-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .gallery-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery-filters {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                margin-top: 15px;
+            }
+            
+            .footer-links a {
+                margin: 0 8px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-hero {
+                padding: 100px 0 40px;
+            }
+            
+            .gallery-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-hero p {
+                font-size: 1rem;
+            }
+            
+            .gallery-cta {
+                padding: 30px 20px;
+                margin: 40px 0 30px;
+            }
+            
+            .masonry-item {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open logo-icon"></i>
+                Bukla<span>vas</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Our Product Gallery</h1>
+            <p>Browse our collection of healthy snacks and reading accessories. Click any product to order directly via WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container">
+            <!-- Gallery Filters -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large"></i> All Products
+                </button>
+                <button class="filter-btn" data-filter="snacks">
+                    <i class="fas fa-seedling"></i> Healthy Snacks
+                </button>
+                <button class="filter-btn" data-filter="baked">
+                    <i class="fas fa-cookie-bite"></i> Baked Goods
+                </button>
+                <button class="filter-btn" data-filter="drinks">
+                    <i class="fas fa-mug-hot"></i> Drinks & Tea
+                </button>
+                <button class="filter-btn" data-filter="accessories">
+                    <i class="fas fa-bookmark"></i> Reading Accessories
+                </button>
+                <button class="filter-btn" data-filter="books">
+                    <i class="fas fa-book"></i> Curated Books
+                </button>
+            </div>
+
+            <!-- Pinterest-Style Masonry Grid -->
+            <div class="masonry-grid">
+                <!-- Item 1: Granola -->
+                <div class="masonry-item fade-in" data-category="snacks">
+                    <img src="https://images.unsplash.com/photo-1607305387299-a3d9611cd469?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Healthy homemade granola" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Granola." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Homemade Granola</h3>
+                        <div class="product-price">KES 450</div>
+                        <p>Nutrient-packed granola with oats, almonds, pumpkin seeds, and a touch of local honey. Perfect for busy mornings.</p>
+                        <div class="product-tags">
+                            <span class="tag">Gluten-free option</span>
+                            <span class="tag">Vegan</span>
+                            <span class="tag">High Protein</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Granola." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2: Cookies -->
+                <div class="masonry-item fade-in" data-category="baked">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80" 
+                         alt="Healthy cookies" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Cookies." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Healthy Cookies</h3>
+                        <div class="product-price">KES 300 (Pack of 6)</div>
+                        <p>Wholesome cookies made with almond flour, coconut sugar, and dark chocolate chips. Guilt-free indulgence.</p>
+                        <div class="product-tags">
+                            <span class="tag">Gluten-free</span>
+                            <span class="tag">Low Sugar</span>
+                            <span class="tag">Vegetarian</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Cookies." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3: Cupcakes -->
+                <div class="masonry-item fade-in" data-category="baked">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                         alt="Beautiful cupcakes" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Cupcakes." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Healthy Cupcakes</h3>
+                        <div class="product-price">KES 350 each</div>
+                        <p>Moist, flavorful cupcakes with healthier ingredient swaps. Available in gluten-free, dairy-free, and reduced sugar options.</p>
+                        <div class="product-tags">
+                            <span class="tag">Customizable</span>
+                            <span class="tag">Birthday Orders</span>
+                            <span class="tag">Diet-friendly</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Cupcakes." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 4: Energy Bars -->
+                <div class="masonry-item fade-in" data-category="snacks">
+                    <img src="https://images.unsplash.com/photo-1599398054066-b09fc4d5c6ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Energy bars" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Energy%20Bars." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Energy Bars</h3>
+                        <div class="product-price">KES 250 each</div>
+                        <p>Perfect on-the-go snack packed with nuts, seeds, dates, and natural sweeteners. No preservatives added.</p>
+                        <div class="product-tags">
+                            <span class="tag">No Added Sugar</span>
+                            <span class="tag">High Fiber</span>
+                            <span class="tag">Quick Energy</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Energy%20Bars." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 5: Bookmarks -->
+                <div class="masonry-item fade-in" data-category="accessories">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Handcrafted bookmarks" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Bookmarks." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Handcrafted Bookmarks</h3>
+                        <div class="product-price">KES 200 each</div>
+                        <p>Beautiful leather and fabric bookmarks, each featuring an inspirational literary quote. The perfect companion for your current read.</p>
+                        <div class="product-tags">
+                            <span class="tag">Handmade</span>
+                            <span class="tag">Literary Quotes</span>
+                            <span class="tag">Gift Item</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Bookmarks." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 6: Reading Journals -->
+                <div class="masonry-item fade-in" data-category="accessories">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                         alt="Reading journals" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Reading%20Journals." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Reading Journals</h3>
+                        <div class="product-price">KES 800</div>
+                        <p>Beautifully designed journals to track your reading journey, take notes, and record your favorite quotes.</p>
+                        <div class="product-tags">
+                            <span class="tag">Hardcover</span>
+                            <span class="tag">Lined Pages</span>
+                            <span class="tag">Book Lovers</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Reading%20Journals." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 7: Tea Blends -->
+                <div class="masonry-item fade-in" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                         alt="Tea blends" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Tea%20Blends." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Organic Tea Blends</h3>
+                        <div class="product-price">KES 350 per pack</div>
+                        <p>Carefully crafted herbal tea blends for relaxation and focus while reading. Organic ingredients, no caffeine.</p>
+                        <div class="product-tags">
+                            <span class="tag">Organic</span>
+                            <span class="tag">Caffeine-free</span>
+                            <span class="tag">Relaxing</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Tea%20Blends." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 8: Wellness Books -->
+                <div class="masonry-item fade-in" data-category="books">
+                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80" 
+                         alt="Wellness books" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Wellness%20Books." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Wellness Books</h3>
+                        <div class="product-price">From KES 1,200</div>
+                        <p>Handpicked selections of wellness, nutrition, mindfulness, and personal growth books that complement our snack philosophy.</p>
+                        <div class="product-tags">
+                            <span class="tag">Curated</span>
+                            <span class="tag">Non-fiction</span>
+                            <span class="tag">Self-Help</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Wellness%20Books." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 9: Nut Mix -->
+                <div class="masonry-item fade-in" data-category="snacks">
+                    <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Nut mix" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Nut%20Mix." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Premium Nut Mix</h3>
+                        <div class="product-price">KES 500</div>
+                        <p>Premium mix of almonds, walnuts, cashews, and pecans with a hint of sea salt. Perfect protein-packed snack.</p>
+                        <div class="product-tags">
+                            <span class="tag">High Protein</span>
+                            <span class="tag">Unsalted Option</span>
+                            <span class="tag">Keto-friendly</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Nut%20Mix." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 10: Coffee -->
+                <div class="masonry-item fade-in" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Coffee" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Coffee." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Artisan Coffee</h3>
+                        <div class="product-price">KES 600 per bag</div>
+                        <p>Locally sourced, freshly roasted coffee beans. Medium roast with notes of chocolate and nuts.</p>
+                        <div class="product-tags">
+                            <span class="tag">Locally Sourced</span>
+                            <span class="tag">Fresh Roasted</span>
+                            <span class="tag">Whole Bean</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Coffee." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 11: Reading Lamp -->
+                <div class="masonry-item fade-in" data-category="accessories">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2158&q=80" 
+                         alt="Reading lamp" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Reading%20Lamp." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Adjustable Reading Lamp</h3>
+                        <div class="product-price">KES 2,500</div>
+                        <p>Adjustable LED reading lamp with warm light perfect for evening reading sessions. Energy efficient design.</p>
+                        <div class="product-tags">
+                            <span class="tag">LED</span>
+                            <span class="tag">Adjustable</span>
+                            <span class="tag">Energy Saving</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20order%20Reading%20Lamp." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 12: Book Subscription -->
+                <div class="masonry-item fade-in" data-category="books">
+                    <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                         alt="Book subscription" class="masonry-image">
+                    <div class="masonry-overlay">
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20inquire%20about%20Book%20Subscription." 
+                           class="quick-order" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Quick Order
+                        </a>
+                    </div>
+                    <div class="masonry-content">
+                        <h3>Monthly Book Subscription</h3>
+                        <div class="product-price">KES 1,800/month</div>
+                        <p>Curated monthly book delivery based on your preferences, paired with our signature snack of the month.</p>
+                        <div class="product-tags">
+                            <span class="tag">Subscription</span>
+                            <span class="tag">Curated</span>
+                            <span class="tag">Gift Available</span>
+                        </div>
+                        <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20inquire%20about%20Book%20Subscription." 
+                           class="order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Inquire Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery CTA -->
+            <div class="gallery-cta">
+                <h2>Can't Find What You're Looking For?</h2>
+                <p style="margin-bottom: 25px; color: var(--text-light); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    We offer custom orders and personalized recommendations. Chat with us to create your perfect snack or reading package.
+                </p>
+                <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I'd%20like%20to%20discuss%20a%20custom%20order." 
+                   class="order-btn" target="_blank" style="max-width: 300px; margin: 0 auto;">
+                    <i class="fas fa-concierge-bell"></i> Request Custom Order
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/254700557375?text=Hi%20Buklavas!%20I%20have%20questions%20about%20your%20products." 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="index.html" class="footer-logo">Bukla<span>vas</span></a>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#about">About</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Buklavas. All rights reserved. | Snacks for the Mind & Body</p>
+                <p style="margin-top: 5px;">Designed with warmth and care</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // Gallery filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const masonryItems = document.querySelectorAll('.masonry-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                masonryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Initialize fade-in elements
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+        
+        // Trigger initial check
+        fadeInOnScroll();
+    </script>
+</body>
+</html>
+ 
